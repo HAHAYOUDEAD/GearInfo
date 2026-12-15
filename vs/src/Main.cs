@@ -24,7 +24,9 @@ namespace GearInfo
             LocalizationManager.LoadJsonLocalization(LoadEmbeddedJSON("Localization.json"));
             UIBundle = LoadEmbeddedAssetBundle("giui");
 
-            var handle = Addressables.LoadResourceLocationsAsync(GearItem.LoadGearItemPrefab("GEAR_Stick").GearItemData.PrefabReference);
+            GameObject stickPrefab = Addressables.LoadAssetAsync<GameObject>("GEAR_Stick").WaitForCompletion();
+            GearItem stickGear = stickPrefab != null ? stickPrefab.GetComponent<GearItem>() : null;
+            var handle = Addressables.LoadResourceLocationsAsync(stickGear.GearItemData.PrefabReference);
             handle.WaitForCompletion();
             if (handle.Status == AsyncOperationStatus.Succeeded)
             {
