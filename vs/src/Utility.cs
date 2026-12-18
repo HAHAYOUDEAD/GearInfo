@@ -18,7 +18,7 @@ namespace GearInfo
 {
     internal class Utility
     {
-        public const string modVersion = "0.9.7";
+        public const string modVersion = "0.9.8";
         public const string modName = "GearInfo";
         public const string modAuthor = "Waltz";
 
@@ -47,6 +47,12 @@ namespace GearInfo
             //{
                 Melon<Main>.Logger.Msg(color, message);
             //}
+        }
+
+        public static GameObject GetPrefab(string name)
+        {
+            GameObject go = Il2CppTLD.AddressableAssets.AssetHelper.SafeLoadAssetAsync<GameObject>(name).WaitForCompletion();
+            return go != null ? go : Resources.Load<GameObject>(name);
         }
 
         public static AssetBundle? LoadEmbeddedAssetBundle(string name)
